@@ -1,0 +1,20 @@
+/**
+ * Example: brand-only overrides for a client.
+ * Copy to apps/<client>/styles/brand.css or import from the app layout.
+ *
+ * Generate with https://tweakcn.com (or equivalent) and keep only :root / .dark
+ * variable assignments so structure stays compatible with shadcn token names.
+ */
+
+/*
+:root {
+  --primary: oklch(0.55 0.18 250);
+  --primary-foreground: oklch(0.99 0 0);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --primary: oklch(0.72 0.15 250);
+  --primary-foreground: oklch(0.15 0 0);
+}
+*/

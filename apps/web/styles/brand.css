@@ -1,0 +1,12 @@
+/**
+ * Client-specific semantic tokens generated in tweakcn (or by hand).
+ * Loaded after `@workspace/ui/globals.css` so these values override `:root`.
+ *
+ * See docs/THEMING.md in the repo root.
+ */
+
+/* Example overrides (safe defaults — replace with tweakcn export for real clients):
+:root {
+  --radius: 0.5rem;
+}
+  */

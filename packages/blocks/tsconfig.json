@@ -1,0 +1,17 @@
+{
+  "extends": "@workspace/typescript-config/react-library.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@workspace/blocks/components/*": ["./src/components/*"],
+      "@workspace/blocks/hooks/*": ["./src/hooks/*"],
+      "@workspace/blocks/lib/*": ["./src/lib/*"],
+      "@workspace/blocks": ["./src/index.ts"],
+      "@workspace/blocks/*": ["./src/*"],
+      "@workspace/ui/*": ["../ui/src/*"]
+    },
+    "noEmit": true
+  },
+  "include": ["."],
+  "exclude": ["node_modules"]
+}

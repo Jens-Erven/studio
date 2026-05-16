@@ -1,0 +1,46 @@
+---
+description: Studio Turborepo layout, workspaces, scaffold, Turbo filters, client handoff
+alwaysApply: true
+---
+
+# Studio monorepo (core)
+
+## Layout
+
+- **Apps**: `apps/*` — one Next.js app per client or surface (starter: `web`).
+- **Packages**: `@workspace/ui` (`packages/ui` — shadcn primitives + shared `globals.css`), `@workspace/blocks` (`packages/blocks` — marketing sections), `@workspace/eslint-config`, `@workspace/typescript-config`.
+- Keep each app **`package.json` `name`** equal to the **folder name** (needed for `turbo prune <name>`).
+
+## Daily commands (repo root)
+
+```bash
+pnpm install
+pnpm exec turbo run dev --filter=<app-name>       # single app dev
+pnpm exec turbo run build --filter=<app-name>... # app + workspace deps (... suffix)
+pnpm lint && pnpm typecheck && pnpm build       # whole graph before handoff
+```
+
+## New client app
+
+```bash
+pnpm scaffold:client -- <kebab-case-slug>
+pnpm install
+pnpm exec turbo run dev --filter=<slug>
+```
+
+## Add shadcn primitives & blocks
+
+**Primitives:** `pnpm dlx shadcn@latest add <component> -c apps/<your-app>` → typically `packages/ui` via aliases. Import: `@workspace/ui/components/…`.
+
+**Sections / registry blocks:**
+
+- Only one app → same `-c apps/<your-app>`.
+- Every app → `pnpm dlx shadcn@latest add @ss-blocks/<name> -c packages/blocks`, then export from `packages/blocks/src/index.ts`; import `@workspace/blocks`.
+
+Long form: **`docs/BLOCKS.md`** in repo root.
+
+Blocks stay **thin**: compose primitives; avoid forking tokens or duplicating `@workspace/ui` patterns.
+
+## Client export (minimal repo)
+
+After green build: `pnpm exec turbo prune <app-package-name> --out-dir=out-export` then `pnpm install && pnpm exec turbo run build` inside `out-export`. Copy `docs/templates/CLIENT_README.md` → `README.md` in the archive. Prefer prune over flattening unless the client mandates a single-folder app.

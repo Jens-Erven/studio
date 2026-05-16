@@ -1,0 +1,22 @@
+---
+description: Next.js apps under apps/, env, postcss, transpilePackages
+globs: apps/**/*.tsx,apps/**/*.ts,apps/**/next.config.*
+---
+
+# Next.js apps (Studio)
+
+## Wiring
+
+- **PostCSS**: `apps/<app>/postcss.config.mjs` re-exports `@workspace/ui/postcss.config`; Tailwind pipeline lives with the UI package.
+- **Global CSS**: App layout imports `@workspace/ui/globals.css` then `./styles/brand.css` where needed.
+- **Transpile workspace packages**: `next.config.*` → `transpilePackages: ["@workspace/blocks", "@workspace/ui"]`. Add entries if you introduce more local workspace libraries consumed by SSR/RSC paths.
+
+## Path aliases & imports
+
+- App-local: `@/*` → app root (`apps/<app>`).
+- Shared UI: `@workspace/ui/*` maps to `packages/ui/src/*` (via tsconfig; keep consistent with `components.json`).
+- Sections: `@workspace/blocks`.
+
+## Env & deployments
+
+Per app: `.env.local` (gitignored). Ship `.env.example` beside that app before **client handoff**; document host (e.g. Vercel), secrets, domains.

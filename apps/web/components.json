@@ -1,5 +1,10 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
+  "registries": {
+    "@shadcn-studio": "https://shadcnstudio.com/r/{name}.json",
+    "@ss-blocks": "https://shadcnstudio.com/r/{name}.json",
+    "@ss-components": "https://shadcnstudio.com/r/{name}.json"
+  },
   "style": "radix-nova",
   "rsc": true,
   "tsx": true,

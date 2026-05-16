@@ -1,0 +1,136 @@
+/**
+ * Gilles Technics brand theme.
+ *
+ * Logo wordmark anchors (unchanged hues):
+ * - Brand green:  #49db86  (headline / energy accent)
+ * - Brand grey:   #90c1cf  (cool blue‑grey from wordmark)
+ *
+ * Light theme uses darker/lighter derivatives of those hues so text, borders,
+ * and fills meet usable contrast on #ffffff — while charts, rings, and
+ * accents can still read “on brand” with the brighter green where appropriate.
+ */
+
+:root {
+  /* Surfaces */
+  --background: #ffffff;
+  --foreground: #15262e;
+  --card: #ffffff;
+  --card-foreground: #15262e;
+  --popover: #ffffff;
+  --popover-foreground: #15262e;
+
+  /* Primary: same green family as logo, darkened for AA+ on white (buttons, links) */
+  --primary: #138a52;
+  --primary-foreground: #ffffff;
+
+  /* Neutrals derived from logo blue‑grey #90c1cf */
+  --secondary: #ecf4f7;
+  --secondary-foreground: #2a4550;
+  --muted: #f4fafc;
+  --muted-foreground: #4a6672;
+  --accent: #e3f7ed;
+  --accent-foreground: #13402b;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: #c5dae3;
+  --input: #b8d2dc;
+  --ring: #2eb86e;
+
+  /* Charts: brighter brand tints readable on white */
+  --chart-1: #49db86;
+  --chart-2: #62a9bb;
+  --chart-3: #1fa666;
+  --chart-4: #84b8c6;
+  --chart-5: #158050;
+
+  --sidebar: #f0f7fa;
+  --sidebar-foreground: #15262e;
+  --sidebar-primary: #138a52;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3eef3;
+  --sidebar-accent-foreground: #2a4550;
+  --sidebar-border: #c5dae3;
+  --sidebar-ring: #2eb86e;
+
+  --radius: 1rem;
+  --shadow-x: 0px;
+  --shadow-y: 4px;
+  --shadow-blur: 8px;
+  --shadow-spread: -1px;
+  --shadow-opacity: 0.1;
+  --shadow-color: hsl(0 0% 0%);
+  --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
+  --shadow: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
+  --shadow-md: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 2px 4px -2px hsl(0 0% 0% / 0.1);
+  --shadow-lg: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 4px 6px -2px hsl(0 0% 0% / 0.1);
+  --shadow-xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 8px 10px -2px hsl(0 0% 0% / 0.1);
+  --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.25);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: #0e1519;
+  --foreground: #d8e5ea;
+  --card: #142128;
+  --card-foreground: #d8e5ea;
+  --popover: #142128;
+  --popover-foreground: #d8e5ea;
+  --primary: #49db86;
+  --primary-foreground: #102117;
+  --secondary: #22343d;
+  --secondary-foreground: #b7cdd5;
+  --muted: #17262e;
+  --muted-foreground: #8aa3ad;
+  --accent: #263b45;
+  --accent-foreground: #c5d8df;
+  --destructive: #ef4444;
+  --destructive-foreground: #111111;
+  --border: #2e434c;
+  --input: #2e434c;
+  --ring: #49db86;
+  --chart-1: #49db86;
+  --chart-2: #90c1cf;
+  --chart-3: #39c67b;
+  --chart-4: #6eaec0;
+  --chart-5: #2e8f5c;
+  --sidebar: #122028;
+  --sidebar-foreground: #d8e5ea;
+  --sidebar-primary: #49db86;
+  --sidebar-primary-foreground: #102117;
+  --sidebar-accent: #223742;
+  --sidebar-accent-foreground: #b7cdd5;
+  --sidebar-border: #2e434c;
+  --sidebar-ring: #49db86;
+  --radius: 1rem;
+  --shadow-x: 0px;
+  --shadow-y: 4px;
+  --shadow-blur: 8px;
+  --shadow-spread: -1px;
+  --shadow-opacity: 0.1;
+  --shadow-color: hsl(0 0% 0%);
+  --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
+  --shadow: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
+  --shadow-md: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 2px 4px -2px hsl(0 0% 0% / 0.1);
+  --shadow-lg: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 4px 6px -2px hsl(0 0% 0% / 0.1);
+  --shadow-xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 8px 10px -2px hsl(0 0% 0% / 0.1);
+  --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.25);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

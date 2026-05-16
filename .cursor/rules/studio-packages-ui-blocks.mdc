@@ -1,0 +1,29 @@
+---
+description: packages/ui primitives and packages/blocks section composition
+globs: packages/ui/**/*,packages/blocks/**/*,**/components.json
+---
+
+# Packages: UI & blocks
+
+## `@workspace/ui`
+
+- Home for **shadcn-generated** primitives; run shadcn with `-c apps/<target-app>` (or `-c packages/blocks` only when a recipe installs straight into the blocks package) so the **correct `components.json`** sets Tailwind CSS + aliases.
+- Barrel / shared entry: `./src/index.ts` when re-exporting; prefer **direct imports** like `@workspace/ui/components/button` in apps (aligned with generator output).
+- `package.json` **exports**: include `./globals.css` and `./postcss.config` — apps rely on resolved **subpaths** for PostCSS/CSS.
+- **Peers**: Match React major used by apps; UI code must stay **SSR/RSC-safe** where apps consume it (`"use client"` only where needed).
+
+## `@workspace/blocks`
+
+- Marketing/section composites only; **dependency** on `@workspace/ui`, no parallel design-token system.
+- **Shared sections for all apps** (e.g. shadcnstudio.com blocks): add them here. Use **`packages/blocks/components.json`** with the same `@ss-blocks`/`@shadcn-studio` registries, then:
+
+  ```bash
+  pnpm dlx shadcn@latest add @ss-blocks/<slug> -c packages/blocks
+  ```
+
+  `aliases.components` points at `./src/components/...` so codegen stays centralized. **`registry:page`** items may also create **`packages/blocks/app/...`**; remove those demo routes or move them into a real Next.js app—you only export the composite from `src/index.ts` after cleanup.
+- Use **typed props** and thin composition (`HeroSplit`, `FeatureGrid`, studio-derived blocks …). Missing primitives (`carousel`, `badge`, …) still belong in **`@workspace/ui`**.
+
+## Config drift
+
+Both packages share `@workspace/typescript-config` and `@workspace/eslint-config`. After structural changes run `pnpm exec turbo run typecheck --filter=...` across affected packages.

@@ -1,19 +1,54 @@
-import { Button } from "@workspace/ui/components/button"
+import {
+  Footer,
+  FooterProps,
+  Testimonials,
+  type TestimonialItem,
+} from "@workspace/blocks"
+import { AtSign } from "lucide-react"
+
+const demoTestimonials: TestimonialItem[] = [
+  {
+    name: "Craig Bator",
+    role: "CEO & Co Founder",
+    company: "Zendesk",
+    avatar:
+      "https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png?width=80&height=80&format=auto",
+    rating: 5,
+    content:
+      "We've been shipping client sites faster with one shared `@workspace/ui` and `@workspace/blocks` layer.",
+  },
+  {
+    name: "Martin Dorwart",
+    role: "Product manager",
+    company: "Orbit",
+    avatar:
+      "https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-2.png?width=80&height=80&format=auto",
+    rating: 4,
+    content:
+      "Carousel testimonials live in packages/blocks once—every app imports the same implementation.",
+  },
+  {
+    name: "Sarah Johnson",
+    role: "Lead Designer",
+    company: "Figma",
+    avatar:
+      "https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-3.png?width=80&height=80&format=auto",
+    rating: 5,
+    content:
+      "Primitives stay under packages/ui; composed sections stay under packages/blocks. Easy handoff with turbo prune.",
+  },
+]
+
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="text-muted-foreground font-mono text-xs">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+    <div className="mx-auto flex min-h-svh max-w-6xl flex-col px-6">
+      <Testimonials testimonials={demoTestimonials} header={{
+        title: "Customers Feedback",
+        description: "From career changes to dream jobs, here's how Shadcn Studio helped.",
+        tag: "Real customers",
+      }} />
+
     </div>
   )
 }

@@ -1,0 +1,21 @@
+---
+description: Tailwind v4 @source scanning, tweakcn branding, globals vs brand overrides
+globs: packages/ui/**/*.css,apps/*/styles/**/*.css,apps/*/app/layout.tsx
+---
+
+# Tailwind v4 & theming (Studio)
+
+## Source of truth
+
+- **Base tokens**: `packages/ui/src/styles/globals.css` — `@theme inline`, `:root`, `.dark`, `@import tailwindcss` / `tw-animate-css` / `shadcn/tailwind.css`.
+- **`@source`**: Keeps Tailwind scanning `apps/**/*`, `packages/ui/**/*`, `packages/blocks/**/*`. If you add a **new workspace package with Tailwind-class JSX**, extend `@source` there.
+
+## Client / brand overrides (tweakcn)
+
+1. Export OKLCH variables from tweakcn targeting **shadcn names** (`--primary`, `--background`, `--radius`, sidebar/chart vars, etc.).
+2. Paste variable blocks **only into the target app**, e.g. `apps/<app>/styles/brand.css` — **not** into `packages/ui` (keeps brands isolated).
+3. **Import order** in `app/layout.tsx`:
+   - `@workspace/ui/globals.css` first  
+   - then `./styles/brand.css` (overrides).
+
+Reference shapes: `packages/ui/src/styles/themes/_example-brand.override.css` (comment template).

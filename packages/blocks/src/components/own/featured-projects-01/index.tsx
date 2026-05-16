@@ -1,0 +1,34 @@
+import { SectionContainer, SectionEyebrow, SectionRoot, SectionTitle } from "../../shared/section"
+import { FeaturedProjectsGrid } from "./components/featured-projects-grid"
+
+import { DEFAULT_TILE_PALETTES, FALLBACK_TILE_PALETTE } from "./constants"
+import type { FeaturedProjects01Props } from "./types"
+
+export function FeaturedProjects01({
+  sectionId = "projects",
+  eyebrow,
+  title,
+  description,
+  projects,
+  tilePalettes = DEFAULT_TILE_PALETTES,
+}: FeaturedProjects01Props) {
+  return (
+    <SectionRoot id={sectionId}>
+      <SectionContainer>
+        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+          <div className="max-w-2xl">
+            <SectionEyebrow>{eyebrow}</SectionEyebrow>
+            <SectionTitle className="my-3">{title}</SectionTitle>
+          </div>
+          <p className="max-w-md text-base text-muted-foreground">{description}</p>
+        </div>
+
+        <FeaturedProjectsGrid projects={projects} tilePalettes={tilePalettes} fallbackPalette={FALLBACK_TILE_PALETTE} />
+      </SectionContainer>
+    </SectionRoot>
+  )
+}
+
+export { FeaturedProjectCard } from "./components/featured-project-card"
+export type { FeaturedProjectCardProps } from "./components/featured-project-card"
+export type { FeaturedProjects01Icon, FeaturedProjects01Item, FeaturedProjects01Props } from "./types"

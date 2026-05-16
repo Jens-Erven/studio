@@ -1,0 +1,42 @@
+---
+description: Folder, naming, and export conventions for reusable blocks in packages/blocks
+globs: packages/blocks/src/components/own/**/*
+alwaysApply: false
+---
+
+# Reusable Block Structure (`@workspace/blocks`)
+
+Use a component-as-module layout for each reusable block.
+
+## Required layout
+
+```txt
+<block-name>-01/
+  index.tsx
+  types.ts
+  constants.ts        # only when defaults/tokens exist
+  components/
+    <child-name>/
+      index.tsx
+      types.ts
+```
+
+## Naming conventions
+
+- Folders: `kebab-case` (`featured-projects-01`, `featured-project-card`)
+- Public components: `PascalCase` (`FeaturedProjects01`, `FeaturedProjectCard`)
+- Types: `<ComponentName>Props`, `<ComponentName>Item`, `<ComponentName>Variant`
+- Main block file is always `index.tsx` (not `<block-name>.tsx`)
+
+## Type placement
+
+- Block-level shared types live in block `types.ts`.
+- Child-only types live in that child folder `types.ts`.
+- Avoid mixing child-only types into parent `types.ts`.
+
+## Constants and exports
+
+- Use `constants.ts` only for reusable defaults (palettes, limits, copy fallbacks).
+- Re-export public APIs from block `index.tsx`.
+- Re-export blocks from `packages/blocks/src/index.ts`; apps should import from `@workspace/blocks`.
+
