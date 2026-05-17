@@ -1,6 +1,8 @@
 export type About01Stat = {
-  value: string
   label: string
+  value?: string
+  /** When set, shows the amber review badge (stars + score) instead of a text value. */
+  rating?: number
 }
 
 export type About01Quote = {

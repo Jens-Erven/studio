@@ -33,10 +33,11 @@ export function About01({
             ))}
 
             <dl className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:items-stretch sm:gap-4 lg:mt-auto lg:pt-12">
-              {stats.map(({ value, label }, index) => (
+              {stats.map(({ value, rating, label }, index) => (
                 <AboutStat
                   key={label}
                   value={value}
+                  rating={rating}
                   label={label}
                   variant={(index % 3) as 0 | 1 | 2}
                 />

@@ -24,7 +24,7 @@ export type Job = {
   slug: string
   title: string
   location: string
-  type: "Full-time" | "Part-time" | "Apprenticeship" | "Contract"
+  type: "Voltijds" | "Deeltijds" | "Leercontract" | "Contract"
   summary: string
   responsibilities: string[]
 }
@@ -53,7 +53,7 @@ export const heroContent: HeroContent = {
   description:
     "Bij Gilles Technics realiseren we totaaloplossingen voor moderne woningen. Van elektriciteit en smart home tot warmtepompen, laadpalen en sanitair: alles doordacht, betrouwbaar en toekomstgericht uitgevoerd.",
   primaryCta: {
-    label: "Vraag een offerte aan",
+    label: "Neem contact op",
     href: "/#contact",
   },
   secondaryCta: {
@@ -120,129 +120,17 @@ export const servicesContent: ServicesContent = {
   items: services,
 }
 
-export type AboutContent = About01Props
-
-export const aboutContent: AboutContent = {
-  sectionId: "about",
-  eyebrow: "Over ons",
-  title: "Precisie, kwaliteit en betrouwbaarheid in elke installatie.",
-  paragraphs: [
-    "Bij Gilles Technics draait alles rond precisie, kwaliteit en betrouwbaarheid.",
-    "Wij zijn gespecialiseerd in totaaloplossingen voor moderne woningen en projecten waar techniek en comfort samenkomen. Geen standaardwerk, maar installaties die tot in de puntjes zijn afgewerkt.",
-    "Door onze ervaring en oog voor detail realiseren we oplossingen die niet alleen vandaag perfect functioneren, maar ook klaar zijn voor de toekomst.",
-    "Wij denken mee, adviseren gericht en zorgen voor een uitvoering waarop je kan vertrouwen.",
-  ],
-  certifications: [
-    "Gespecialiseerd in totaaloplossingen",
-    "Afwerking tot in de puntjes",
-    "Future-proof technieken en advies",
-  ],
-  stats: [
-    { value: "5+", label: "Jaren ervaring" },
-    { value: "50+", label: "Projecten uitgevoerd" },
-    { value: "<2h", label: "Regionale reactie" },
-  ],
-  quote: {
-    text: '"Wij denken mee, adviseren gericht en zorgen voor een uitvoering waarop je kan vertrouwen."',
-    author: "Gilles Technics",
-    role: "Uw partner in totaaltechniek",
-  },
-  logo: {
-    src: "/logo-mark.png",
-    alt: "Gilles Technics logo",
-  },
+function averageTestimonialRating(items: { rating: number }[]) {
+  if (!items.length) return 0
+  const total = items.reduce((sum, item) => sum + item.rating, 0)
+  return Math.round((total / items.length) * 10) / 10
 }
 
-export const projects: Project[] = [
-  {
-    title: "Solar farm switchgear retrofit",
-    location: "Antwerp",
-    year: 2025,
-    summary:
-      "Replaced ageing MV switchgear across 12 inverter cabinets without taking the array offline during peak yield.",
-    tags: ["MV switchgear", "Solar", "Live work"],
-    icon: "sun",
-    image: {
-      src: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=80",
-      alt: "Solar farm with electrical infrastructure",
-    },
-  },
-  {
-    title: "Cold-chain rebuild",
-    location: "Ghent",
-    year: 2024,
-    summary:
-      "Full controls and sensor refresh for a frozen-goods bakery — recovered 6°C of headroom and cut energy 18%.",
-    tags: ["Refrigeration", "Controls", "Energy"],
-    icon: "snowflake",
-    image: {
-      src: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
-      alt: "Industrial cold storage warehouse interior",
-    },
-  },
-  {
-    title: "Warehouse lighting overhaul",
-    location: "Mechelen",
-    year: 2024,
-    summary:
-      "LED conversion of 11,000 m² with daylight-aware zoning. Payback under 22 months, fewer ladders, brighter aisles.",
-    tags: ["LED", "DALI", "Sustainability"],
-    icon: "lightbulb",
-    image: {
-      src: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=80",
-      alt: "Technician inspecting industrial lighting setup",
-    },
-  },
-  {
-    title: "CNC PLC upgrade",
-    location: "Hasselt",
-    year: 2023,
-    summary:
-      "Migrated three legacy CNC cells to modern PLCs with remote diagnostics — uptime now reported to the cloud.",
-    tags: ["PLC", "CNC", "Remote ops"],
-    icon: "factory",
-    image: {
-      src: "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1400&q=80",
-      alt: "CNC machine control panel in factory",
-    },
-  },
-  {
-    title: "Marina shore-power install",
-    location: "Zeebrugge",
-    year: 2023,
-    summary:
-      "70 berths brought online with metered shore power and ground-fault protection rated for marine environments.",
-    tags: ["Shore power", "Marine", "Metering"],
-    icon: "plug",
-    image: {
-      src: "https://images.unsplash.com/photo-1473186578172-c141e6798cf4?auto=format&fit=crop&w=1400&q=80",
-      alt: "Marina docks with shore power pedestals",
-    },
-  },
-  {
-    title: "Logistics HVAC controls",
-    location: "Brussels",
-    year: 2022,
-    summary:
-      "Re-commissioned the BMS for a 14,000 m² distribution hub. One winter later: -23% gas, fewer comfort tickets.",
-    tags: ["HVAC", "BMS", "Commissioning"],
-    icon: "warehouse",
-    image: {
-      src: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1400&q=80",
-      alt: "Industrial technician adjusting HVAC controls",
-    },
-  },
-]
-
-export type FeaturedProjectsContent = FeaturedProjects01Props
-
-export const featuredProjectsContent: FeaturedProjectsContent = {
-  sectionId: "projects",
-  eyebrow: "Realisaties",
-  title: "Enkele projecten waar we trots op zijn",
-  description:
-    "Van residentiële totaalprojecten tot technische installaties op maat: een selectie van recente realisaties.",
-  projects,
+function reviewScoreStat(items: { rating: number }[]) {
+  return {
+    rating: averageTestimonialRating(items),
+    label: "Gemiddelde review",
+  }
 }
 
 export type TestimonialsContent = Testimonials01Props
@@ -333,49 +221,258 @@ export const testimonialsContent: TestimonialsContent = {
   bottomRowDurationSeconds: 68,
 }
 
+export type AboutContent = About01Props
+
+export const aboutContent: AboutContent = {
+  sectionId: "about",
+  eyebrow: "Over ons",
+  title: "Precisie, kwaliteit en betrouwbaarheid in elke installatie.",
+  paragraphs: [
+    "Bij Gilles Technics draait alles rond precisie, kwaliteit en betrouwbaarheid.",
+    "Wij zijn gespecialiseerd in totaaloplossingen voor moderne woningen en projecten waar techniek en comfort samenkomen. Geen standaardwerk, maar installaties die tot in de puntjes zijn afgewerkt.",
+    "Door onze ervaring en oog voor detail realiseren we oplossingen die niet alleen vandaag perfect functioneren, maar ook klaar zijn voor de toekomst.",
+    "Wij denken mee, adviseren gericht en zorgen voor een uitvoering waarop je kan vertrouwen.",
+  ],
+  certifications: [
+    "Gespecialiseerd in totaaloplossingen",
+    "Afwerking tot in de puntjes",
+    "Future-proof technieken en advies",
+  ],
+  stats: [
+    { value: "5+", label: "Jaren ervaring" },
+    { value: "50+", label: "Projecten uitgevoerd" },
+    reviewScoreStat(testimonialsContent.items),
+  ],
+  quote: {
+    text: '"Wij denken mee, adviseren gericht en zorgen voor een uitvoering waarop je kan vertrouwen."',
+    author: "Gilles Technics",
+    role: "Uw partner in totaaltechniek",
+  },
+  logo: {
+    src: "/logo-mark.png",
+    alt: "Gilles Technics logo",
+  },
+}
+
+export const projects: Project[] = [
+  {
+    title: "Solar farm switchgear retrofit",
+    location: "Antwerp",
+    year: 2025,
+    summary:
+      "Replaced ageing MV switchgear across 12 inverter cabinets without taking the array offline during peak yield.",
+    tags: ["MV switchgear", "Solar", "Live work"],
+    icon: "sun",
+    image: {
+      src: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=80",
+      alt: "Solar farm with electrical infrastructure",
+    },
+    gallery: [
+      {
+        src: "https://images.unsplash.com/photo-1508514177921-76d7dbde0ff0?auto=format&fit=crop&w=1400&q=80",
+        alt: "Rows of solar panels under a clear sky",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=80",
+        alt: "Electrician working on an industrial switchboard",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1400&q=80",
+        alt: "High-voltage equipment at a solar installation",
+      },
+    ],
+  },
+  {
+    title: "Cold-chain rebuild",
+    location: "Ghent",
+    year: 2024,
+    summary:
+      "Full controls and sensor refresh for a frozen-goods bakery — recovered 6°C of headroom and cut energy 18%.",
+    tags: ["Refrigeration", "Controls", "Energy"],
+    icon: "snowflake",
+    image: {
+      src: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
+      alt: "Industrial cold storage warehouse interior",
+    },
+    gallery: [
+      {
+        src: "https://images.unsplash.com/photo-1581094794329-c8112a89fe95?auto=format&fit=crop&w=1400&q=80",
+        alt: "Refrigeration piping in a commercial cold room",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1400&q=80",
+        alt: "Technician adjusting industrial cooling controls",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=80",
+        alt: "Temperature monitoring panel in a food production facility",
+      },
+    ],
+  },
+  {
+    title: "Warehouse lighting overhaul",
+    location: "Mechelen",
+    year: 2024,
+    summary:
+      "LED conversion of 11,000 m² with daylight-aware zoning. Payback under 22 months, fewer ladders, brighter aisles.",
+    tags: ["LED", "DALI", "Sustainability"],
+    icon: "lightbulb",
+    image: {
+      src: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=80",
+      alt: "Technician inspecting industrial lighting setup",
+    },
+    gallery: [
+      {
+        src: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1400&q=80",
+        alt: "Bright LED lighting across a warehouse aisle",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1400&q=80",
+        alt: "Industrial ceiling fixtures in a logistics hall",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=80",
+        alt: "Electrician installing lighting in a commercial building",
+      },
+    ],
+  },
+  {
+    title: "CNC PLC upgrade",
+    location: "Hasselt",
+    year: 2023,
+    summary:
+      "Migrated three legacy CNC cells to modern PLCs with remote diagnostics — uptime now reported to the cloud.",
+    tags: ["PLC", "CNC", "Remote ops"],
+    icon: "factory",
+    image: {
+      src: "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1400&q=80",
+      alt: "CNC machine control panel in factory",
+    },
+    gallery: [
+      {
+        src: "https://images.unsplash.com/photo-1581091226033-d5ca4884fb3a?auto=format&fit=crop&w=1400&q=80",
+        alt: "CNC machining center on a factory floor",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1400&q=80",
+        alt: "PLC control cabinet with labeled wiring",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1400&q=80",
+        alt: "Engineer commissioning automation equipment",
+      },
+    ],
+  },
+  {
+    title: "Marina shore-power install",
+    location: "Zeebrugge",
+    year: 2023,
+    summary:
+      "70 berths brought online with metered shore power and ground-fault protection rated for marine environments.",
+    tags: ["Shore power", "Marine", "Metering"],
+    icon: "plug",
+    image: {
+      src: "https://images.unsplash.com/photo-1473186578172-c141e6798cf4?auto=format&fit=crop&w=1400&q=80",
+      alt: "Marina docks with shore power pedestals",
+    },
+    gallery: [
+      {
+        src: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1400&q=80",
+        alt: "Yachts moored at a marina berth",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1400&q=80",
+        alt: "Shore power connection box on a dock",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=80",
+        alt: "Electrician installing marine-rated electrical equipment",
+      },
+    ],
+  },
+  {
+    title: "Logistics HVAC controls",
+    location: "Brussels",
+    year: 2022,
+    summary:
+      "Re-commissioned the BMS for a 14,000 m² distribution hub. One winter later: -23% gas, fewer comfort tickets.",
+    tags: ["HVAC", "BMS", "Commissioning"],
+    icon: "warehouse",
+    image: {
+      src: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1400&q=80",
+      alt: "Industrial technician adjusting HVAC controls",
+    },
+    gallery: [
+      {
+        src: "https://images.unsplash.com/photo-1581094794329-c8112a89fe95?auto=format&fit=crop&w=1400&q=80",
+        alt: "Rooftop HVAC units on a distribution center",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=80",
+        alt: "Building management system touchscreen",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
+        alt: "Large logistics warehouse interior with climate control",
+      },
+    ],
+  },
+]
+
+export type FeaturedProjectsContent = FeaturedProjects01Props
+
+export const featuredProjectsContent: FeaturedProjectsContent = {
+  sectionId: "projects",
+  eyebrow: "Realisaties",
+  title: "Enkele projecten waar we trots op zijn",
+  description:
+    "Van residentiële totaalprojecten tot technische installaties op maat: een selectie van recente realisaties.",
+  projects,
+}
+
 export const jobs: Job[] = [
   {
     slug: "senior-field-technician",
-    title: "Senior Field Technician",
-    location: "Antwerp · On-site",
-    type: "Full-time",
+    title: "Senior veldtechnicus",
+    location: "Antwerpen · Op locatie",
+    type: "Voltijds",
     summary:
-      "Lead complex callouts and mentor juniors. Strong on industrial electrics, PLCs, and writing the kind of report a customer keeps.",
+      "Leid complexe interventies en begeleid juniors. Sterk in industriële elektrotechniek, PLC's en heldere rapportering die de klant waardeert.",
     responsibilities: [
-      "Own end-to-end diagnosis and repair on industrial sites",
-      "Mentor 1–2 junior technicians and review their reports",
-      "Liaise with customers on scope, risk, and timelines",
-      "Keep our parts truck and tooling standard sharp",
+      "Volledige diagnose en herstelling op industriële sites",
+      "Begeleid 1–2 junior technici en controleer hun rapporten",
+      "Overleg met klanten over scope, risico's en planning",
+      "Houd ons servicevoertuig en gereedschapsstandaard op peil",
     ],
   },
-  // {
-  //   slug: "electrician-apprentice",
-  //   title: "Electrician — Apprenticeship",
-  //   location: "Antwerp · On-site",
-  //   type: "Apprenticeship",
-  //   summary:
-  //     "Learn the trade properly: install, measure, document. Paid, safe, and with a real path to senior tech in three years.",
-  //   responsibilities: [
-  //     "Assist on installations and maintenance jobs",
-  //     "Pass weekly safety checkouts and grow tool fluency",
-  //     "Attend trade school one day a week (we cover it)",
-  //     "Keep a clean log of every job you touch",
-  //   ],
-  // },
-  // {
-  //   slug: "service-coordinator",
-  //   title: "Service Coordinator",
-  //   location: "Antwerp · Hybrid",
-  //   type: "Full-time",
-  //   summary:
-  //     "The calm voice on the phone when something is on fire (sometimes literally). Plan crews, parts, and customer expectations.",
-  //   responsibilities: [
-  //     "Triage incoming callouts and dispatch the right crew",
-  //     "Own the weekly schedule and parts ordering",
-  //     "Keep customers informed before they have to ask",
-  //     "Close the loop on invoicing and reports",
-  //   ],
-  // },
+  {
+    slug: "electrician-apprentice",
+    title: "Elektricien — leercontract",
+    location: "Antwerpen · Op locatie",
+    type: "Leercontract",
+    summary:
+      "Leer het vak op de juiste manier: installeren, meten, documenteren. Betaald, veilig en met een reëel pad naar senior technieker in drie jaar.",
+    responsibilities: [
+      "Assisteer bij installaties en onderhoudswerken",
+      "Doorloop wekelijkse veiligheidschecks en groei in gereedschapskennis",
+      "Volg één dag per week vakschool (wij voorzien dit)",
+      "Houd een nette log bij van elke opdracht die je meepakt",
+    ],
+  },
+  {
+    slug: "service-coordinator",
+    title: "Servicecoördinator",
+    location: "Antwerpen · Hybride",
+    type: "Voltijds",
+    summary:
+      "Het kalme stemgeluid aan de telefoon wanneer er iets misgaat (soms letterlijk). Plan ploegen, onderdelen en klantverwachtingen.",
+    responsibilities: [
+      "Triageer binnenkomende interventies en stuur de juiste ploeg uit",
+      "Beheer de weekplanning en bestelling van onderdelen",
+      "Houd klanten op de hoogte voordat ze moeten vragen",
+      "Rond facturatie en rapportage af",
+    ],
+  },
 ]
 
 export type OpenJobsContent = OpenJobs01Props
@@ -417,7 +514,7 @@ export const contactContent: ContactContent = {
     },
     {
       title: "Volg ons",
-      value: "Blijf op de hoogte via social media",
+      value: "",
       icon: "user-plus",
       socials: [...siteSocials],
     },
@@ -433,7 +530,7 @@ export const contactContent: ContactContent = {
     emailPlaceholder: "Vul je e-mail in",
     subjectPlaceholder: "Vul het onderwerp in",
     messagePlaceholder: "Typ hier je bericht...",
-    submitLabel: "Vraag offerte aan",
+    submitLabel: "Neem contact op",
     privacyText: "Ik begrijp dat mijn gegevens veilig worden verwerkt volgens het",
     privacyLinkLabel: "privacybeleid.",
     privacyLinkHref: "/privacy",

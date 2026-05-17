@@ -2,15 +2,11 @@
 
 import { useMemo, useState, type CSSProperties } from "react"
 
-import { Rating } from "@workspace/ui/components/rating"
+import { ReviewScoreBadge } from "../../shared/review-score-badge"
 import { SectionContainer, SectionEyebrow, SectionRoot, SectionTitle } from "../../shared/section"
 import { TestimonialCard } from "./components/testimonial-card"
 import { DEFAULT_BOTTOM_ROW_DURATION_SECONDS, DEFAULT_TOP_ROW_DURATION_SECONDS, ROW_FADE_MASK } from "./constants"
 import type { Testimonials01Item, Testimonials01Props } from "./types"
-
-function formatRating(value: number) {
-  return Number.isInteger(value) ? String(value) : value.toFixed(1)
-}
 
 function splitRows(items: Testimonials01Item[]) {
   const midpoint = Math.max(1, Math.ceil(items.length / 2))
@@ -94,12 +90,7 @@ export function Testimonials01({
           <SectionEyebrow>{eyebrow}</SectionEyebrow>
           <SectionTitle className="mt-3">{title}</SectionTitle>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/60 bg-amber-50/70 px-2.5 py-1 dark:border-amber-300/20 dark:bg-amber-950/20">
-              <Rating readOnly value={averageRating} max={5} precision={0.5} variant="yellow" size={16} />
-              <span className="text-[0.7rem] font-semibold tracking-wide text-amber-700 dark:text-amber-300">
-                {formatRating(averageRating)}/5
-              </span>
-            </div>
+            <ReviewScoreBadge rating={averageRating} />
             <p className="text-muted-foreground/90">({items.length} reviews)</p>
           </div>
         </div>

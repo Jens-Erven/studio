@@ -6,6 +6,7 @@ import { ArrowLeftIcon, BriefcaseIcon, MapPinIcon } from "lucide-react"
 import { Badge } from "@workspace/ui/components/badge"
 
 import { ApplyForm } from "@/components/apply-form"
+import { MotionSection } from "@/components/motion-section"
 import { SiteHeader } from "@/components/site-header"
 import { jobs } from "@/lib/content"
 
@@ -38,6 +39,7 @@ export default async function ApplyPage({ params }: ApplyPageProps) {
     <div className="flex min-h-svh flex-col">
       <SiteHeader />
       <main className="flex-1">
+        <MotionSection reveal="mount" size="section">
         <section className="relative overflow-hidden border-b bg-muted/40">
           <div
             aria-hidden
@@ -73,7 +75,9 @@ export default async function ApplyPage({ params }: ApplyPageProps) {
             <p className="mt-3 text-lg text-muted-foreground">{job.summary}</p>
           </div>
         </section>
+        </MotionSection>
 
+        <MotionSection>
         <section className="py-14 sm:py-20">
           <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-3 lg:gap-12 lg:px-8">
             <aside className="lg:col-span-1">
@@ -111,6 +115,7 @@ export default async function ApplyPage({ params }: ApplyPageProps) {
             </div>
           </div>
         </section>
+        </MotionSection>
       </main>
     </div>
   )

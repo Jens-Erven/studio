@@ -78,7 +78,7 @@ export function TestimonialCard({ item, onHoverChange }: TestimonialCardProps) {
 
   return (
     <ElevatedCard
-      className={cn("testimonial-card h-[340px] min-h-0 w-[360px] shrink-0 gap-0 overflow-hidden px-6 py-6")}
+      className={cn("testimonial-card h-[300px] min-h-0 w-[360px] shrink-0 gap-0 overflow-hidden px-6 py-6")}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >

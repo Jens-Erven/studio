@@ -10,7 +10,12 @@ export {
 } from "./components/own/featured-projects-01"
 export { Hero01, type Hero01Props } from "./components/own/hero-01"
 export { OpenJobs01, type OpenJobs01Props } from "./components/own/open-jobs-01"
-export { Services01, type Services01Props } from "./components/own/services-01"
+export {
+  ServiceCard,
+  Services01,
+  type ServiceCardProps,
+  type Services01Props,
+} from "./components/own/services-01"
 export { Testimonials01, type Testimonials01Item, type Testimonials01Props } from "./components/own/testimonials-01"
 export { FAQ, type FAQProps, type FAQs } from "./components/shadcn-studio/blocks/faq-component-01/faq-component-01"
 export { Footer, type FooterProps } from "./components/shadcn-studio/blocks/footer-component-01/footer-component-01"

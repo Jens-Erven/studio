@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Lora, Raleway } from "next/font/google"
 
 import { ThemeProvider } from "@/components/theme-provider"
 import "@/styles/theme.css"
+import "@/styles/motion.css"
 import { Toaster } from "@workspace/ui/components/sonner"
 import { cn } from "@workspace/ui/lib/utils"
 

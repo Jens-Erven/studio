@@ -31,4 +31,11 @@ export function FeaturedProjects01({
 
 export { FeaturedProjectCard } from "./components/featured-project-card"
 export type { FeaturedProjectCardProps } from "./components/featured-project-card"
+export {
+  ProjectGalleryDialog,
+  getProjectSlides,
+  type ProjectGalleryDialogProps,
+  type ProjectGallerySlide,
+} from "./components/project-gallery-dialog"
+export { projectHasGallery } from "./components/project-gallery-dialog/get-project-slides"
 export type { FeaturedProjects01Icon, FeaturedProjects01Item, FeaturedProjects01Props } from "./types"

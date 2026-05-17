@@ -1,0 +1,40 @@
+/**
+ * Gilles Technics — motion design layer (CSS + Motion).
+ */
+
+@keyframes gt-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .motion-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .motion-lift {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.site-header-shell {
+  animation: gt-fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .site-header-shell {
+    animation: none;
+  }
+}

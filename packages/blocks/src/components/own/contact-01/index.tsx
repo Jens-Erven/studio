@@ -26,7 +26,7 @@ export function Contact01({
           <SectionDescription>{description}</SectionDescription>
         </div>
 
-        <ul className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <ul className="mt-12 grid grid-cols-1 items-start gap-4 md:grid-cols-3">
           {infoItems.map((item) => (
             <li key={`${item.title}-${item.value}`}>
               <ContactInfoCard item={item} />
