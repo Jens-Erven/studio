@@ -20,8 +20,8 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon-sm"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title="Toggle theme (D)"
+      aria-label={isDark ? "Schakel naar lichte modus" : "Schakel naar donkere modus"}
+      title="Thema wisselen (D)"
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
       {mounted ? (

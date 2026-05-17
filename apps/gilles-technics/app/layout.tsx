@@ -26,7 +26,8 @@ const fontMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "Gilles Technics",
-  description: "Energy and beyond",
+  description:
+    "Totaaloplossingen voor moderne woningen: elektriciteit, smart home, warmtepompen, laadpalen en sanitair.",
 }
 
 export default function RootLayout({
@@ -36,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="nl"
       suppressHydrationWarning
       className={cn("antialiased", fontSans.className, fontSans.variable, fontSerif.variable, fontMono.variable)}
     >

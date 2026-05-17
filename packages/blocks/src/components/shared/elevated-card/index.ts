@@ -5,6 +5,7 @@ export {
   elevatedCardDecorClipClassName,
   elevatedCardHoverClassName,
   elevatedCardIconClassName,
+  elevatedCardHoverShadowOnlyClassName,
   getElevatedCardClassName,
   type ElevatedCardClassNameOptions,
 } from "./class-names"

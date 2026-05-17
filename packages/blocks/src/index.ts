@@ -2,8 +2,13 @@ export { About01, type About01Props } from "./components/own/about-01"
 export { Contact01, type Contact01Props } from "./components/own/contact-01"
 export {
   FeaturedProjectCard,
+  FeaturedProjectGalleryBridgeProvider,
   FeaturedProjects01,
+  findFeaturedProjectById,
+  useFeaturedProjectGalleryBridge,
+  useFeaturedProjectGalleryBridgeOptional,
   type FeaturedProjectCardProps,
+  type FeaturedProjectGalleryBridgeProviderProps,
   type FeaturedProjects01Icon,
   type FeaturedProjects01Item,
   type FeaturedProjects01Props,

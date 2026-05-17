@@ -12,9 +12,14 @@ export const elevatedCardBaseClassName =
 export const elevatedCardDecorClipClassName =
   "pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
 
+const elevatedCardHoverShadowClassName =
+  "hover:border-primary/35 hover:shadow-xl hover:shadow-[0_32px_80px_-24px_hsl(var(--primary)/0.45),0_16px_32px_-14px_hsl(var(--foreground)/0.28)] dark:hover:border-muted-foreground/30 dark:hover:shadow-xl dark:hover:shadow-[0_32px_80px_-24px_hsl(var(--primary)/0.6),0_16px_32px_-14px_hsl(var(--background)/0.75)]"
+
 /** Hover lift, border, shadow, and decor reactions (enabled by default). */
-export const elevatedCardHoverClassName =
-  "hover:-translate-y-1 hover:border-primary/35 hover:shadow-xl hover:shadow-[0_32px_80px_-24px_hsl(var(--primary)/0.45),0_16px_32px_-14px_hsl(var(--foreground)/0.28)] dark:hover:border-muted-foreground/30 dark:hover:shadow-xl dark:hover:shadow-[0_32px_80px_-24px_hsl(var(--primary)/0.6),0_16px_32px_-14px_hsl(var(--background)/0.75)]"
+export const elevatedCardHoverClassName = cn("hover:-translate-y-1", elevatedCardHoverShadowClassName)
+
+/** Hover border and shadow only — for dense rows/carousels where lift would misalign siblings. */
+export const elevatedCardHoverShadowOnlyClassName = elevatedCardHoverShadowClassName
 
 /** Base + hover — default elevated shell. */
 export const elevatedCardClassName = cn(elevatedCardBaseClassName, elevatedCardHoverClassName)
@@ -22,8 +27,16 @@ export const elevatedCardClassName = cn(elevatedCardBaseClassName, elevatedCardH
 export type ElevatedCardClassNameOptions = {
   /** When false, disables lift, shadow, border, and decor hover effects. Default: true. */
   hoverAnimation?: boolean
+  /** When false, keeps hover shadow/border but skips vertical lift. Default: true. */
+  hoverLift?: boolean
 }
 
-export function getElevatedCardClassName({ hoverAnimation = true }: ElevatedCardClassNameOptions = {}) {
-  return cn(elevatedCardBaseClassName, hoverAnimation && elevatedCardHoverClassName)
+export function getElevatedCardClassName({
+  hoverAnimation = true,
+  hoverLift = true,
+}: ElevatedCardClassNameOptions = {}) {
+  return cn(
+    elevatedCardBaseClassName,
+    hoverAnimation && (hoverLift ? elevatedCardHoverClassName : elevatedCardHoverShadowOnlyClassName)
+  )
 }

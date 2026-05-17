@@ -30,7 +30,7 @@ export default function Page() {
           { label: "Over ons", url: "/#about" },
           { label: "Vacatures", url: "/#careers" },
         ],
-        logo: { src: "/logo-mark.png", alt: "Gilles Technics" },
+        logo: { src: "/logo-mark.png", alt: "Logo van Gilles Technics" },
       }}
     />
   )

@@ -60,7 +60,7 @@ export function SiteHeader() {
           animate={reduceMotion ? undefined : { opacity: 1, x: 0 }}
           transition={{ duration: motionDuration.fast, ease: motionEase, delay: 0.05 }}
         >
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Gilles Technics — home">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="Gilles Technics — startpagina">
           <Image
             src="/logo-mark.png"
             alt=""
@@ -76,7 +76,7 @@ export function SiteHeader() {
         </motion.div>
 
         <motion.nav
-          aria-label="Primary"
+          aria-label="Hoofdnavigatie"
           className="hidden items-center gap-1 md:flex"
           initial={reduceMotion ? false : "hidden"}
           animate={reduceMotion ? undefined : "visible"}
@@ -116,7 +116,7 @@ export function SiteHeader() {
                 variant="ghost"
                 size="icon-sm"
                 className="md:hidden"
-                aria-label="Open menu"
+                aria-label="Menu openen"
               >
                 <MenuIcon />
               </Button>
@@ -129,7 +129,7 @@ export function SiteHeader() {
                 </SheetDescription>
               </SheetHeader>
               <nav
-                aria-label="Mobile"
+                aria-label="Mobiele navigatie"
                 className="flex flex-col gap-0.5 px-2 py-3"
               >
                 {navLinks.map((link) => (

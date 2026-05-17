@@ -1,5 +1,9 @@
 "use client"
 
+import { MapPinIcon } from "lucide-react"
+
+import { AspectRatio } from "@workspace/ui/components/aspect-ratio"
+import { Badge } from "@workspace/ui/components/badge"
 import {
   Carousel,
   CarouselContent,
@@ -14,9 +18,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@workspace/ui/components/dialog"
-import { AspectRatio } from "@workspace/ui/components/aspect-ratio"
 import { cn } from "@workspace/ui/lib/utils"
 
+import { PROJECT_CAROUSEL_ARROW_SURFACE_CLASS } from "../../constants"
 import { getProjectSlides } from "./get-project-slides"
 import type { ProjectGalleryDialogProps } from "./types"
 
@@ -37,11 +41,32 @@ export function ProjectGalleryDialog({ project, open, onOpenChange }: ProjectGal
         )}
         showCloseButton
       >
-        <DialogHeader className="space-y-1 border-b px-6 py-5 text-left">
-          <DialogTitle className="text-lg">{project.title}</DialogTitle>
-          <DialogDescription>
-            {project.location} · {project.year}
-          </DialogDescription>
+        <DialogHeader className="space-y-3 border-b px-6 py-5 text-left">
+          <div className="space-y-2">
+            <DialogTitle className="text-lg">{project.title}</DialogTitle>
+            <DialogDescription className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-1">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPinIcon className="size-3.5" aria-hidden />
+                {project.location}
+              </span>
+              <span aria-hidden>·</span>
+              <span>{project.year}</span>
+            </DialogDescription>
+            {project.tags.length > 0 ? (
+            <div className="flex flex-wrap gap-1.5" aria-label="Project tags">
+              {project.tags.map((tag) => (
+                <Badge
+                  key={tag}
+                  variant="outline"
+                  className="border-foreground/15 bg-background/60 font-normal"
+                >
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          ) : null}
+          </div>
+
         </DialogHeader>
 
         <section className="relative px-6 py-5" aria-label="Project photos">
@@ -68,11 +93,17 @@ export function ProjectGalleryDialog({ project, open, onOpenChange }: ProjectGal
               <>
                 <CarouselPrevious
                   variant="secondary"
-                  className="top-1/2 left-3 size-9 -translate-y-1/2 border border-foreground/10 bg-background/90 shadow-sm backdrop-blur"
+                  className={cn(
+                    PROJECT_CAROUSEL_ARROW_SURFACE_CLASS,
+                    "absolute top-1/2 left-3 -translate-y-1/2"
+                  )}
                 />
                 <CarouselNext
                   variant="secondary"
-                  className="top-1/2 right-3 size-9 -translate-y-1/2 border border-foreground/10 bg-background/90 shadow-sm backdrop-blur"
+                  className={cn(
+                    PROJECT_CAROUSEL_ARROW_SURFACE_CLASS,
+                    "absolute top-1/2 right-3 -translate-y-1/2"
+                  )}
                 />
               </>
             ) : null}
@@ -86,3 +117,4 @@ export function ProjectGalleryDialog({ project, open, onOpenChange }: ProjectGal
 export { getProjectSlides } from "./get-project-slides"
 export type { ProjectGallerySlide } from "./get-project-slides"
 export type { ProjectGalleryDialogProps } from "./types"
+

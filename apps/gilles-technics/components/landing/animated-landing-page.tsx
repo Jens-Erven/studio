@@ -4,6 +4,7 @@ import {
   About01,
   Contact01,
   FAQ,
+  FeaturedProjectGalleryBridgeProvider,
   FeaturedProjects01,
   Footer,
   OpenJobs01,
@@ -71,12 +72,14 @@ export function AnimatedLandingPage({
         <SectionReveal variant="blur">
           <About01 {...about} />
         </SectionReveal>
-        <SectionReveal variant="scale">
-          <FeaturedProjects01 {...projects} />
-        </SectionReveal>
-        <SectionReveal>
-          <Testimonials01 {...testimonials} />
-        </SectionReveal>
+        <FeaturedProjectGalleryBridgeProvider defaultSectionId={projects.sectionId ?? "projects"}>
+          <SectionReveal variant="scale">
+            <FeaturedProjects01 {...projects} />
+          </SectionReveal>
+          <SectionReveal>
+            <Testimonials01 {...testimonials} />
+          </SectionReveal>
+        </FeaturedProjectGalleryBridgeProvider>
         <SectionReveal>
           <div id="faq" className="scroll-mt-24">
             <FAQ {...faq} />

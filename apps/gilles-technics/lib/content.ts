@@ -137,8 +137,9 @@ export type TestimonialsContent = Testimonials01Props
 
 export const testimonialsContent: TestimonialsContent = {
   sectionId: "reviews",
-  eyebrow: "Reviews",
+  eyebrow: "Klantreviews",
   title: "Wat klanten zeggen over onze aanpak en afwerking",
+  itemsCountLabel: "beoordelingen",
   items: [
     {
       quote:
@@ -148,8 +149,8 @@ export const testimonialsContent: TestimonialsContent = {
       rating: 5,
       projectRef: {
         label: "Toon project",
-        href: "/#projects",
-        projectId: "logistics-hvac-controls",
+        href: "/#projects?project=totaalproject-drongen",
+        projectId: "totaalproject-drongen",
       },
     },
     {
@@ -165,8 +166,8 @@ export const testimonialsContent: TestimonialsContent = {
       rating: 5,
       projectRef: {
         label: "Toon project",
-        href: "/#projects",
-        projectId: "cnc-plc-upgrade",
+        href: "/#projects?project=loxone-heusden",
+        projectId: "loxone-heusden",
       },
     },
     {
@@ -194,8 +195,8 @@ export const testimonialsContent: TestimonialsContent = {
       rating: 5,
       projectRef: {
         label: "Toon project",
-        href: "/#projects",
-        projectId: "warehouse-lighting-overhaul",
+        href: "/#projects?project=warmtepomp-schellebelle",
+        projectId: "warmtepomp-schellebelle",
       },
     },
     {
@@ -204,6 +205,11 @@ export const testimonialsContent: TestimonialsContent = {
       author: "Annelies De Coninck",
       role: "9230 - Elektriciteit",
       rating: 5,
+      projectRef: {
+        label: "Toon project",
+        href: "/#projects?project=verlichting-wetteren",
+        projectId: "verlichting-wetteren",
+      },
     },
     {
       quote: "Top, goed bereikbaar, oplossingsgericht meedenken.",
@@ -212,8 +218,8 @@ export const testimonialsContent: TestimonialsContent = {
       rating: 5,
       projectRef: {
         label: "Toon project",
-        href: "/#projects",
-        projectId: "marina-shore-power-install",
+        href: "/#projects?project=sanitair-merelbeke-melle",
+        projectId: "sanitair-merelbeke-melle",
       },
     },
   ],
@@ -236,7 +242,7 @@ export const aboutContent: AboutContent = {
   certifications: [
     "Gespecialiseerd in totaaloplossingen",
     "Afwerking tot in de puntjes",
-    "Future-proof technieken en advies",
+    "Toekomstbestendige technieken en advies",
   ],
   stats: [
     { value: "5+", label: "Jaren ervaring" },
@@ -250,170 +256,176 @@ export const aboutContent: AboutContent = {
   },
   logo: {
     src: "/logo-mark.png",
-    alt: "Gilles Technics logo",
+    alt: "Logo van Gilles Technics",
   },
 }
 
 export const projects: Project[] = [
   {
-    title: "Solar farm switchgear retrofit",
-    location: "Antwerp",
+    id: "totaalproject-drongen",
+    title: "Totaaltechniek nieuwbouwwoning",
+    location: "Drongen",
     year: 2025,
     summary:
-      "Replaced ageing MV switchgear across 12 inverter cabinets without taking the array offline during peak yield.",
-    tags: ["MV switchgear", "Solar", "Live work"],
-    icon: "sun",
+      "Van elektriciteit en Loxone-domotica tot Daikin-warmtepomp en Veton-laadpaal: één aanspreekpunt voor een energiezuinige nieuwbouwwoning, strak afgewerkt en klaar om in te trekken.",
+    tags: ["Elektriciteit", "Loxone", "Warmtepomp", "Laadpaal"],
+    icon: "plug",
     image: {
-      src: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=80",
-      alt: "Solar farm with electrical infrastructure",
+      src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
+      alt: "Moderne nieuwbouwwoning met oprit",
     },
     gallery: [
       {
-        src: "https://images.unsplash.com/photo-1508514177921-76d7dbde0ff0?auto=format&fit=crop&w=1400&q=80",
-        alt: "Rows of solar panels under a clear sky",
+        src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1400&q=80",
+        alt: "Elektrische laadpaal aan een woning",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1555963966-b7ae5404b6ed?auto=format&fit=crop&w=1400&q=80",
+        alt: "Elektricien die een installatiekast afwerkt",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?auto=format&fit=crop&w=1400&q=80",
+        alt: "Warmtepomp-unit naast een woning",
+      },
+    ],
+  },
+  {
+    id: "loxone-heusden",
+    title: "Loxone smart home in renovatiewoning",
+    location: "Heusden",
+    year: 2024,
+    summary:
+      "Bestaande woning uitgerust met Loxone: verlichting, rolluiken en verwarming in één systeem, plus bekabeling en versterking van de zekeringkast voor een toekomstige laadpaal.",
+    tags: ["Loxone", "Domotica", "Elektriciteit"],
+    icon: "lightbulb",
+    image: {
+      src: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1400&q=80",
+      alt: "Modern interieur met sfeervolle verlichting",
+    },
+    gallery: [
+      {
+        src: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=80",
+        alt: "Elektricien die domoticabekabeling plaatst",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1400&q=80",
+        alt: "Woonkamer met ingebouwde spots",
       },
       {
         src: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=80",
-        alt: "Electrician working on an industrial switchboard",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1400&q=80",
-        alt: "High-voltage equipment at a solar installation",
+        alt: "Zekeringkast met nette bekabeling",
       },
     ],
   },
   {
-    title: "Cold-chain rebuild",
-    location: "Ghent",
+    id: "verlichting-wetteren",
+    title: "Binnen- en buitenverlichting",
+    location: "Wetteren",
     year: 2024,
     summary:
-      "Full controls and sensor refresh for a frozen-goods bakery — recovered 6°C of headroom and cut energy 18%.",
-    tags: ["Refrigeration", "Controls", "Energy"],
-    icon: "snowflake",
-    image: {
-      src: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
-      alt: "Industrial cold storage warehouse interior",
-    },
-    gallery: [
-      {
-        src: "https://images.unsplash.com/photo-1581094794329-c8112a89fe95?auto=format&fit=crop&w=1400&q=80",
-        alt: "Refrigeration piping in a commercial cold room",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1400&q=80",
-        alt: "Technician adjusting industrial cooling controls",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=80",
-        alt: "Temperature monitoring panel in a food production facility",
-      },
-    ],
-  },
-  {
-    title: "Warehouse lighting overhaul",
-    location: "Mechelen",
-    year: 2024,
-    summary:
-      "LED conversion of 11,000 m² with daylight-aware zoning. Payback under 22 months, fewer ladders, brighter aisles.",
-    tags: ["LED", "DALI", "Sustainability"],
+      "Volledige vernieuwing van binnen- en buitenverlichting met LED-armaturen en discrete bekabeling langs gevel en tuin. Scènes instelbaar vanuit de woonkamer.",
+    tags: ["Elektriciteit", "LED", "Buitenverlichting"],
     icon: "lightbulb",
     image: {
-      src: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=80",
-      alt: "Technician inspecting industrial lighting setup",
+      src: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80",
+      alt: "Verlichte gevel van een woning in de avond",
     },
     gallery: [
       {
         src: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1400&q=80",
-        alt: "Bright LED lighting across a warehouse aisle",
+        alt: "Warme LED-verlichting in een woonruimte",
       },
       {
-        src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1400&q=80",
-        alt: "Industrial ceiling fixtures in a logistics hall",
+        src: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1400&q=80",
+        alt: "Tuinpad met sfeerverlichting",
       },
       {
-        src: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=80",
-        alt: "Electrician installing lighting in a commercial building",
+        src: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=80",
+        alt: "Technicus die armaturen controleert",
       },
     ],
   },
   {
-    title: "CNC PLC upgrade",
-    location: "Hasselt",
-    year: 2023,
+    id: "warmtepomp-schellebelle",
+    title: "Daikin warmtepomp all-electric",
+    location: "Schellebelle",
+    year: 2024,
     summary:
-      "Migrated three legacy CNC cells to modern PLCs with remote diagnostics — uptime now reported to the cloud.",
-    tags: ["PLC", "CNC", "Remote ops"],
-    icon: "factory",
+      "Gasketel vervangen door een Daikin lucht-water warmtepomp met koeling in de zomer. Afgestemd op bestaande radiatoren en vloerverwarming, stil en energiezuinig.",
+    tags: ["Daikin", "Warmtepomp", "Airco"],
+    icon: "snowflake",
     image: {
-      src: "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1400&q=80",
-      alt: "CNC machine control panel in factory",
+      src: "https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?auto=format&fit=crop&w=1400&q=80",
+      alt: "Warmtepomp naast een rijwoning",
     },
     gallery: [
-      {
-        src: "https://images.unsplash.com/photo-1581091226033-d5ca4884fb3a?auto=format&fit=crop&w=1400&q=80",
-        alt: "CNC machining center on a factory floor",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1400&q=80",
-        alt: "PLC control cabinet with labeled wiring",
-      },
       {
         src: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1400&q=80",
-        alt: "Engineer commissioning automation equipment",
-      },
-    ],
-  },
-  {
-    title: "Marina shore-power install",
-    location: "Zeebrugge",
-    year: 2023,
-    summary:
-      "70 berths brought online with metered shore power and ground-fault protection rated for marine environments.",
-    tags: ["Shore power", "Marine", "Metering"],
-    icon: "plug",
-    image: {
-      src: "https://images.unsplash.com/photo-1473186578172-c141e6798cf4?auto=format&fit=crop&w=1400&q=80",
-      alt: "Marina docks with shore power pedestals",
-    },
-    gallery: [
-      {
-        src: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1400&q=80",
-        alt: "Yachts moored at a marina berth",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1400&q=80",
-        alt: "Shore power connection box on a dock",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=80",
-        alt: "Electrician installing marine-rated electrical equipment",
-      },
-    ],
-  },
-  {
-    title: "Logistics HVAC controls",
-    location: "Brussels",
-    year: 2022,
-    summary:
-      "Re-commissioned the BMS for a 14,000 m² distribution hub. One winter later: -23% gas, fewer comfort tickets.",
-    tags: ["HVAC", "BMS", "Commissioning"],
-    icon: "warehouse",
-    image: {
-      src: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1400&q=80",
-      alt: "Industrial technician adjusting HVAC controls",
-    },
-    gallery: [
-      {
-        src: "https://images.unsplash.com/photo-1581094794329-c8112a89fe95?auto=format&fit=crop&w=1400&q=80",
-        alt: "Rooftop HVAC units on a distribution center",
+        alt: "Technicus die een warmtepomp inregelt",
       },
       {
         src: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=80",
-        alt: "Building management system touchscreen",
+        alt: "Bedieningspaneel van een klimaatsysteem",
       },
       {
-        src: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
-        alt: "Large logistics warehouse interior with climate control",
+        src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80",
+        alt: "Modern interieur met vloerverwarming",
+      },
+    ],
+  },
+  {
+    id: "veton-laadpaal-merelbeke",
+    title: "Veton laadpaal met load balancing",
+    location: "Merelbeke",
+    year: 2023,
+    summary:
+      "Thuislaadpaal van Veton gekoppeld aan zonnepanelen en een verzwaarde aansluiting. Discreet geplaatst aan de oprit, met slimme verdeling wanneer meerdere toestellen tegelijk draaien.",
+    tags: ["Veton", "Laadpaal", "Elektriciteit"],
+    icon: "plug",
+    image: {
+      src: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1400&q=80",
+      alt: "Elektrische auto aan een thuislaadpaal",
+    },
+    gallery: [
+      {
+        src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1400&q=80",
+        alt: "Laadpaal gemonteerd aan een gevel",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=80",
+        alt: "Zonnepanelen op een woningdak",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=80",
+        alt: "Elektricien die een laadpunt aansluit",
+      },
+    ],
+  },
+  {
+    id: "sanitair-merelbeke-melle",
+    title: "Sanitair badkamerrenovatie",
+    location: "Merelbeke-Melle",
+    year: 2023,
+    summary:
+      "Nieuwe leidingen, regendouche en compacte boiler in een bestaande badkamer. Technisch op elkaar afgestemd en netjes afgewerkt, zonder onnodige breuken in aangrenzende ruimtes.",
+    tags: ["Sanitair", "Renovatie", "Badkamer"],
+    icon: "plug",
+    image: {
+      src: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1400&q=80",
+      alt: "Moderne badkamer met regendouche",
+    },
+    gallery: [
+      {
+        src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=80",
+        alt: "Strak afgewerkte douche en wastafel",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80",
+        alt: "Sanitaire leidingen achter de muur",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=80",
+        alt: "Badkamer met warme, neutrale afwerking",
       },
     ],
   },
@@ -426,7 +438,7 @@ export const featuredProjectsContent: FeaturedProjectsContent = {
   eyebrow: "Realisaties",
   title: "Enkele projecten waar we trots op zijn",
   description:
-    "Van residentiële totaalprojecten tot technische installaties op maat: een selectie van recente realisaties.",
+    "Van nieuwbouw en renovatie tot slimme installaties op maat: een selectie van recente realisaties bij particulieren in heel België",
   projects,
 }
 
@@ -441,7 +453,7 @@ export const jobs: Job[] = [
     responsibilities: [
       "Volledige diagnose en herstelling op industriële sites",
       "Begeleid 1–2 junior technici en controleer hun rapporten",
-      "Overleg met klanten over scope, risico's en planning",
+      "Overleg met klanten over werkomvang, risico's en planning",
       "Houd ons servicevoertuig en gereedschapsstandaard op peil",
     ],
   },
@@ -488,7 +500,7 @@ export const openJobsContent: OpenJobsContent = {
   emptyState: {
     title: "Momenteel geen openstaande vacatures",
     description:
-      "We houden wel een shortlist bij. Bezorg ons je cv en we nemen contact op zodra er een plaats vrijkomt.",
+      "We houden wel een reservelijst bij. Bezorg ons je cv en we nemen contact op zodra er een plaats vrijkomt.",
     ctaLabel: "Mail ons je cv",
     ctaHref: "mailto:jobs@gillestechnics.example",
   },
@@ -537,7 +549,7 @@ export const contactContent: ContactContent = {
   },
   image: {
     src: "https://images.unsplash.com/photo-1555963966-b7ae5404b6ed?auto=format&fit=crop&w=1400&q=80",
-    alt: "Electrician inspecting wiring in a modern electrical cabinet",
+    alt: "Elektricien die bekabeling inspecteert in een moderne elektrische kast",
   },
 }
 

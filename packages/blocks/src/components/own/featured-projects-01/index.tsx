@@ -1,7 +1,12 @@
+"use client"
+
+import { useEffect } from "react"
+
 import { SectionContainer, SectionEyebrow, SectionRoot, SectionTitle } from "../../shared/section"
-import { FeaturedProjectsGrid } from "./components/featured-projects-grid"
+import { FeaturedProjectsCarousel } from "./components/featured-projects-carousel"
 
 import { DEFAULT_TILE_PALETTES, FALLBACK_TILE_PALETTE } from "./constants"
+import { useFeaturedProjectGalleryBridgeOptional } from "./project-gallery-bridge"
 import type { FeaturedProjects01Props } from "./types"
 
 export function FeaturedProjects01({
@@ -12,6 +17,12 @@ export function FeaturedProjects01({
   projects,
   tilePalettes = DEFAULT_TILE_PALETTES,
 }: FeaturedProjects01Props) {
+  const galleryBridge = useFeaturedProjectGalleryBridgeOptional()
+
+  useEffect(() => {
+    galleryBridge?.setSectionId(sectionId)
+  }, [galleryBridge, sectionId])
+
   return (
     <SectionRoot id={sectionId}>
       <SectionContainer>
@@ -23,7 +34,11 @@ export function FeaturedProjects01({
           <p className="max-w-md text-base text-muted-foreground">{description}</p>
         </div>
 
-        <FeaturedProjectsGrid projects={projects} tilePalettes={tilePalettes} fallbackPalette={FALLBACK_TILE_PALETTE} />
+        <FeaturedProjectsCarousel
+          projects={projects}
+          tilePalettes={tilePalettes}
+          fallbackPalette={FALLBACK_TILE_PALETTE}
+        />
       </SectionContainer>
     </SectionRoot>
   )
@@ -38,4 +53,11 @@ export {
   type ProjectGallerySlide,
 } from "./components/project-gallery-dialog"
 export { projectHasGallery } from "./components/project-gallery-dialog/get-project-slides"
+export {
+  FeaturedProjectGalleryBridgeProvider,
+  findFeaturedProjectById,
+  useFeaturedProjectGalleryBridge,
+  useFeaturedProjectGalleryBridgeOptional,
+  type FeaturedProjectGalleryBridgeProviderProps,
+} from "./project-gallery-bridge"
 export type { FeaturedProjects01Icon, FeaturedProjects01Item, FeaturedProjects01Props } from "./types"

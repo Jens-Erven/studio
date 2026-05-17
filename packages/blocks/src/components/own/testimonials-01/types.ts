@@ -17,6 +17,8 @@ export type Testimonials01Props = {
   eyebrow: string
   title: string
   items: Testimonials01Item[]
+  /** Suffix after the count, e.g. `"beoordelingen"` → `(9 beoordelingen)`. Defaults to `"reviews"`. */
+  itemsCountLabel?: string
   topRowDurationSeconds?: number
   bottomRowDurationSeconds?: number
 }

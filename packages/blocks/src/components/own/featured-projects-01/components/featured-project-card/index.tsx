@@ -35,6 +35,7 @@ export function FeaturedProjectCard({ project, palette, onOpen }: FeaturedProjec
 
   return (
     <ElevatedCard
+      hoverLift={false}
       className={cn("h-full p-0", isInteractive && "cursor-pointer")}
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
@@ -84,3 +85,4 @@ export function FeaturedProjectCard({ project, palette, onOpen }: FeaturedProjec
 }
 
 export type { FeaturedProjectCardProps } from "./types"
+

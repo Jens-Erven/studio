@@ -1,12 +1,13 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react"
 
 import { CardContent } from "@workspace/ui/components/card"
 import { Rating } from "@workspace/ui/components/rating"
 import { cn } from "@workspace/ui/lib/utils"
 import { ArrowUpRightIcon, BriefcaseBusinessIcon, MapPinIcon, QuoteIcon } from "lucide-react"
 
+import { useFeaturedProjectGalleryBridgeOptional } from "../../../featured-projects-01/project-gallery-bridge"
 import { ElevatedCard } from "../../../../shared/elevated-card"
 
 import type { TestimonialCardProps } from "./types"
@@ -24,6 +25,7 @@ function formatRating(value: number) {
 }
 
 export function TestimonialCard({ item, onHoverChange }: TestimonialCardProps) {
+  const galleryBridge = useFeaturedProjectGalleryBridgeOptional()
   const [isHovered, setIsHovered] = useState(false)
   const [overflowDistance, setOverflowDistance] = useState(0)
   const quoteViewportRef = useRef<HTMLDivElement | null>(null)
@@ -76,6 +78,14 @@ export function TestimonialCard({ item, onHoverChange }: TestimonialCardProps) {
     onHoverChange(false)
   }
 
+  const handleProjectRefClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    const projectId = item.projectRef?.projectId
+    if (!projectId || !galleryBridge) return
+
+    event.preventDefault()
+    galleryBridge.openProject(projectId)
+  }
+
   return (
     <ElevatedCard
       className={cn("testimonial-card h-[300px] min-h-0 w-[360px] shrink-0 gap-0 overflow-hidden px-6 py-6")}
@@ -113,6 +123,7 @@ export function TestimonialCard({ item, onHoverChange }: TestimonialCardProps) {
               <a
                 href={item.projectRef.href}
                 data-project-ref={item.projectRef.projectId}
+                onClick={handleProjectRefClick}
                 className="inline-flex h-7 w-fit shrink-0 items-center gap-1.5 rounded-full border border-primary/30 bg-primary/8 px-2.5 py-1 text-[0.7rem] font-semibold tracking-[0.08em] text-primary uppercase transition-colors hover:bg-primary/15"
               >
                 {item.projectRef.label}

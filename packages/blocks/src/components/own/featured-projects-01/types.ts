@@ -7,6 +7,8 @@ export type FeaturedProjects01Icon =
   | "warehouse"
 
 export type FeaturedProjects01Item = {
+  /** Stable id for deep links from testimonials and URL hash (`#projects?project=…`). */
+  id: string
   title: string
   location: string
   year: number

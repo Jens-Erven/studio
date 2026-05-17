@@ -71,6 +71,7 @@ export function Testimonials01({
   eyebrow,
   title,
   items,
+  itemsCountLabel = "reviews",
   topRowDurationSeconds = DEFAULT_TOP_ROW_DURATION_SECONDS,
   bottomRowDurationSeconds = DEFAULT_BOTTOM_ROW_DURATION_SECONDS,
 }: Testimonials01Props) {
@@ -91,7 +92,9 @@ export function Testimonials01({
           <SectionTitle className="mt-3">{title}</SectionTitle>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
             <ReviewScoreBadge rating={averageRating} />
-            <p className="text-muted-foreground/90">({items.length} reviews)</p>
+            <p className="text-muted-foreground/90">
+              ({items.length} {itemsCountLabel})
+            </p>
           </div>
         </div>
 
