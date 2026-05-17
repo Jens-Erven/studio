@@ -2,6 +2,8 @@
 
 import { useMemo, useState, type CSSProperties } from "react"
 
+import { cn } from "@workspace/ui/lib/utils"
+
 import { ReviewScoreBadge } from "../../shared/review-score-badge"
 import { SectionContainer, SectionEyebrow, SectionRoot, SectionTitle } from "../../shared/section"
 import { TestimonialCard } from "./components/testimonial-card"
@@ -25,6 +27,8 @@ type TestimonialsMarqueeRowProps = {
   durationSeconds: number
   paused: boolean
   onHoverChange: (hovered: boolean) => void
+  /** Top row stacks above the bottom row so card shadows are not covered. */
+  stackAbove?: boolean
 }
 
 function TestimonialsMarqueeRow({
@@ -33,12 +37,13 @@ function TestimonialsMarqueeRow({
   durationSeconds,
   paused,
   onHoverChange,
+  stackAbove = false,
 }: TestimonialsMarqueeRowProps) {
   const duplicatedItems = useMemo(() => [...items, ...items], [items])
 
   return (
     <div
-      className="overflow-hidden"
+      className={cn("relative overflow-hidden", stackAbove && "z-10")}
       style={
         {
           WebkitMaskImage: ROW_FADE_MASK,
@@ -47,7 +52,7 @@ function TestimonialsMarqueeRow({
       }
     >
       <div
-        className="flex w-max gap-5 py-2 will-change-transform"
+        className="flex w-max gap-5 px-1 py-3 pb-8 will-change-transform"
         style={
           {
             animationName: direction === "left" ? "testimonials01-marquee-left" : "testimonials01-marquee-right",
@@ -98,13 +103,14 @@ export function Testimonials01({
           </div>
         </div>
 
-        <div className="mt-10 space-y-3">
+        <div className="relative mt-10 space-y-1">
           <TestimonialsMarqueeRow
             items={rows.top}
             direction="left"
             durationSeconds={topRowDurationSeconds}
             paused={topPaused}
             onHoverChange={setTopPaused}
+            stackAbove
           />
           <TestimonialsMarqueeRow
             items={rows.bottom}
